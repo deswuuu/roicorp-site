@@ -96,11 +96,15 @@ section{padding:96px 0}
 .ptab-hidden{display:none!important}
 
 /* ── LISTINGS ── */
-.list-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;gap:20px;flex-wrap:wrap}
+.list-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;gap:20px;flex-wrap:wrap}
 .list-filters{display:flex;gap:8px;flex-wrap:wrap}
 .fbtn{padding:7px 16px;border-radius:20px;font-size:12.5px;font-family:var(--font);border:1px solid var(--border);color:var(--gray);background:var(--white);cursor:pointer;transition:all .18s}
 .fbtn:hover,.fbtn.act{background:var(--charcoal);border-color:var(--charcoal);color:var(--white)}
-.view-all{font-size:13px;font-weight:500;color:var(--gold);text-decoration:none;white-space:nowrap;display:block;text-align:right}
+.view-all{font-size:13px;font-weight:500;color:var(--gold);text-decoration:none;white-space:nowrap}
+.list-view-all-row{display:flex;justify-content:flex-end;margin-bottom:20px}
+@media(max-width:1024px){
+  .list-view-all-row{margin-top:14px;margin-bottom:14px}
+}
 .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 /* listing card base */
 details.lcard{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;list-style:none;transition:box-shadow .25s,transform .25s}
@@ -210,7 +214,6 @@ details.wcard>summary::-webkit-details-marker{display:none}
 
 /* ── TESTIMONIALS ── */
 .testi-s{background:var(--white)}
-.testi-s .sec-label,.testi-s .sec-title{text-align:left}
 .testi-intro{font-size:14px;color:#aaa;font-style:italic;margin-top:6px}
 .tcarousel-wrap{display:flex;align-items:center;gap:16px;margin-top:48px}
 .carr-arrow{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .18s;color:var(--charcoal)}
@@ -218,8 +221,8 @@ details.wcard>summary::-webkit-details-marker{display:none}
 .tcarousel-viewport{flex:1;overflow:hidden}
 .tcarousel-track{display:flex;gap:20px;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform}
 .tvid-wrap{flex:0 0 calc(50% - 10px);min-width:calc(50% - 10px);background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.tvid-embed{position:relative;width:100%;aspect-ratio:16/9;min-height:180px;overflow:hidden}
-.tvid-embed iframe{width:100%;height:100%;border:none;display:block;position:absolute;top:0;left:0}
+.tvid-embed{position:relative;width:100%;padding-top:56.25%;overflow:hidden;min-height:0}
+.tvid-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
 .tvid-name{padding:14px 16px 4px;font-size:14px;font-weight:600;color:var(--black)}
 .tvid-role{padding:0 16px 16px;font-size:12.5px;color:var(--gray)}
 .tprog-wrap{display:flex;align-items:center;gap:14px;margin-top:20px}
@@ -227,12 +230,16 @@ details.wcard>summary::-webkit-details-marker{display:none}
 .tprog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1);width:25%}
 /* Mobile: 1 video at a time */
 @media(max-width:1024px){
-  .tvid-wrap{flex:0 0 calc(100% - 4px);min-width:calc(100% - 4px)}
-  .tcarousel-wrap{gap:8px}
-  .carr-arrow{width:34px;height:34px}
-  .testi-s .w{text-align:center}
+  /* Card takes full viewport width minus arrow space */
+  .tvid-wrap{flex:0 0 100%;min-width:100%}
+  /* Keep row layout — arrows left and right, card in middle */
+  .tcarousel-wrap{flex-direction:row;align-items:center;gap:8px}
+  .tcarousel-viewport{flex:1;min-width:0}
+  .carr-arrow{width:34px;height:34px;flex-shrink:0}
   .testi-s .sec-label,.testi-s .sec-title{text-align:center}
-  .tcarousel-wrap{justify-content:center}
+  .testi-s .w{display:flex;flex-direction:column;align-items:center}
+  .testi-s .tcarousel-wrap{width:100%}
+  .testi-s .tprog-wrap{width:100%}
 }
 
 /* ── BOOKING ── */
@@ -276,7 +283,6 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
 
 /* ── RESPONSIVE ── */
 @media(max-width:1024px){
-  .paths-label{display:none}
   .nav-links,.nav-ctas{display:none}
   .ham{display:flex}
   .mob-appraisal{display:inline-block!important}
@@ -284,8 +290,8 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
   .fi{grid-template-columns:1fr 1fr;gap:36px;padding:0 32px}
   .fbot{padding:20px 32px}
   .w{padding:0 32px}
-  .paths-grid{display:none}
-  .paths-tabs{display:block}
+  .paths-grid{display:none!important}
+  .paths-tabs{display:block!important}
 }
 @media(max-width:768px){
   :root{--nav-h:62px}
@@ -387,13 +393,11 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
         <button class="ptab-btn" onclick="switchTab(this,'buyers')">For buyers</button>
       </div>
       <div class="ptab-panel" id="tab-sellers">
-        <span class="ptag ts">For sellers</span>
         <h3 style="font-size:22px;font-weight:600;color:var(--black);line-height:1.25;letter-spacing:-0.01em">Appraise &amp; sell your practice</h3>
         <p style="font-size:14.5px;color:var(--gray);line-height:1.7">We invest in knowledge so your appraisal will be empirical in its accuracy &mdash; respected and understood by all intended readers, including your bank. Trusted by every major Canadian lender.</p>
         <a href="https://roicorp.com/how-to-sell-a-practice/" class="plink plink-gold" target="_blank">How the sale process works &rarr;</a>
       </div>
       <div class="ptab-panel ptab-hidden" id="tab-buyers">
-        <span class="ptag tb">For buyers</span>
         <h3 style="font-size:22px;font-weight:600;color:var(--black);line-height:1.25;letter-spacing:-0.01em">Find a practice for sale</h3>
         <p style="font-size:14.5px;color:var(--gray);line-height:1.7">Browse dental, veterinary, and optometry practices across Canada. Register for our New Listing Service and be the first to know when the right practice becomes available.</p>
         <a href="https://roicorp.com/practices-for-sale/dental/" class="plink plink-gold" target="_blank">Browse current listings &rarr;</a>
@@ -410,19 +414,19 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
         <div class="sec-label">Current listings</div>
         <h2 class="sec-title">Newest practices for sale</h2>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
-        <div class="list-filters">
-          <button class="fbtn act" onclick="setF(this)">All</button>
-          <button class="fbtn" onclick="setF(this)">Dental</button>
-          <button class="fbtn" onclick="setF(this)">Veterinary</button>
-          <button class="fbtn" onclick="setF(this)">Optometry</button>
-        </div>
-        <a href="https://roicorp.com/practices-for-sale/dental/" class="view-all" target="_blank">View all 750+ listings &rarr;</a>
+      <div class="list-filters">
+        <button class="fbtn act" onclick="setF(this)">All</button>
+        <button class="fbtn" onclick="setF(this)">Dental</button>
+        <button class="fbtn" onclick="setF(this)">Veterinary</button>
+        <button class="fbtn" onclick="setF(this)">Optometry</button>
       </div>
+    </div>
+    <div class="list-view-all-row">
+      <a href="https://roicorp.com/practices-for-sale/dental/" class="view-all" target="_blank">View all 750+ listings &rarr;</a>
     </div>
     <div class="lgrid">
 
-      <details class="lcard" open>
+      <details class="lcard">
         <summary class="lsm">
           <div class="lsm-left">
             <span class="lsm-ref">Ref# 5328 &bull; Dental</span>
@@ -444,7 +448,7 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
         </div>
       </details>
 
-      <details class="lcard" open>
+      <details class="lcard">
         <summary class="lsm">
           <div class="lsm-left">
             <span class="lsm-ref">Ref# 5347 &bull; Veterinary</span>
@@ -466,7 +470,7 @@ footer{border-top:1px solid var(--border);background:var(--white);padding:60px 0
         </div>
       </details>
 
-      <details class="lcard" open>
+      <details class="lcard">
         <summary class="lsm">
           <div class="lsm-left">
             <span class="lsm-ref">Ref# 5250 &bull; Optometry</span>
@@ -717,11 +721,15 @@ function switchTab(btn,tab){
     buildClones();
     setPos(false);
     // On desktop close wcard details toggle so CSS controls
-    // Open all wcards on desktop, close on mobile
-  document.querySelectorAll('details.wcard').forEach(d=>{
-    if(window.innerWidth>=1025) d.setAttribute('open','');
-    else d.removeAttribute('open');
-  });
+    // Open wcards and lcards on desktop, close on mobile
+  function syncDetails(){
+    const isDesktop = window.innerWidth >= 1025;
+    document.querySelectorAll('details.wcard, details.lcard').forEach(d=>{
+      if(isDesktop) d.setAttribute('open','');
+      else d.removeAttribute('open');
+    });
+  }
+  syncDetails();
   }
 
   window.addEventListener('resize',()=>{
